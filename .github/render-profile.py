@@ -349,52 +349,54 @@ def now_card(x, y, w, h):
 # Background + document
 # --------------------------------------------------------------------------
 
+def ascii_rows(w, h):
+    """Deterministic ASCII noise, grouped into row bands."""
+    import random
+    rng = random.Random(404404)
+    font_size = 10
+    char_w = 6.0
+    line_h = 13
+    rows = int(h / line_h) + 2
+    cols = int(w / char_w) + 2
+    letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    digits = "0123456789"
+    symbols = "#%*+=:/.,;<>[]{}()!?$&-^_|~"
+    pool = letters * 7 + digits * 2 + symbols * 2
+    bands = []
+    for row in range(rows):
+        chars = "".join(rng.choice(pool) for _ in range(cols))
+        chars = chars.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        bands.append((row, chars))
+    return bands, line_h
+
+
 def background(w, h, still):
-    stars = []
-    seed = 20261221
-    for index in range(36):
-        seed = (seed * 1664525 + 1013904223) % (2 ** 32)
-        rx = seed / 2 ** 32
-        seed = (seed * 1664525 + 1013904223) % (2 ** 32)
-        ry = seed / 2 ** 32
-        seed = (seed * 1664525 + 1013904223) % (2 ** 32)
-        rr = seed / 2 ** 32
-        cx = round(rx * w, 1)
-        cy = round(ry * h, 1)
-        radius = round(0.6 + rr * 1.4, 2)
-        fill = CYAN if index % 3 == 0 else PINK if index % 3 == 1 else INK_DIM
-        if still:
-            stars.append(f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="{fill}" opacity=".4"/>')
-        else:
-            duration = round(2.8 + rr * 3.4, 1)
-            delay = -round(ry * 6, 1)
-            stars.append(
-                f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="{fill}" class="star" '
-                f'style="animation-duration:{duration}s;animation-delay:{delay}s"/>'
-            )
-
-    def orb(gradient_id, cx, cy, r, values, duration):
-        circle = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#{gradient_id})"/>'
-        if still:
-            return f"<g>{circle}</g>"
-        return (
-            f'<g><animateTransform attributeName="transform" type="translate" values="{values}" '
-            f'dur="{duration}s" repeatCount="indefinite"/>{circle}</g>'
+    bands, line_h = ascii_rows(w, h)
+    colors = ("#2C4E92", "#3B64B4", "#4D7BD0", "#2A477F")
+    groups = []
+    group_size = 4
+    for gi in range(0, len(bands), group_size):
+        chunk = bands[gi:gi + group_size]
+        rows_svg = "".join(
+            f'<text class="ascii-row" x="0" y="{16 + row * line_h}">{chars}</text>'
+            for row, chars in chunk
         )
-
-    orbs = (
-        orb("orbCyan", 110, 20, 420, "0 0; 60 30; -24 44; 0 0", 18)
-        + orb("orbViolet", w - 110, 120, 460, "0 0; -70 24; 28 -22; 0 0", 22)
-        + orb("orbBlue", w * 0.52, h + 60, 420, "0 0; 46 -32; -34 20; 0 0", 26)
-        + orb("orbPink", w - 40, h - 20, 260, "0 0; -30 -18; 18 12; 0 0", 20)
-    )
-    scan = ""
-    if not still:
-        scan = f'<rect class="scan" x="0" y="0" width="{w}" height="2" fill="url(#scanGrad)"/>'
+        color = colors[(gi // group_size) % len(colors)]
+        opacity = 0.18 + ((gi * 37) % 23) / 100
+        duration = 14 + (gi * 7) % 22
+        delay = -((gi * 5) % duration)
+        direction = "alternate" if gi % 2 == 0 else "alternate-reverse"
+        style = f"fill:{color};opacity:{opacity}"
+        anim = "" if still else (
+            f' style="{style};animation-duration:{duration}s;animation-delay:{delay}s;'
+            f'animation-direction:{direction}"'
+        )
+        attr = f'fill="{color}" opacity="{opacity}"' if still else ""
+        groups.append(f'<g class="ascii-g"{anim} {attr}>{rows_svg}</g>')
     return (
         f'<rect width="{w}" height="{h}" fill="#05060D"/>'
-        f'<rect width="{w}" height="{h}" fill="url(#grid)"/>'
-        f"{orbs}{''.join(stars)}{scan}"
+        + "".join(groups)
+        + f'<rect width="{w}" height="{h}" fill="url(#vignette)"/>'
     )
 
 
@@ -418,54 +420,19 @@ def base_styles(fonts, still, height):
     """
     if not still:
         css += """
-    .star{animation:twinkle 4s ease-in-out infinite}
-    @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
-    .scan{animation:scan 9s linear infinite}
-    @keyframes scan{0%{transform:translateY(-4px)}100%{transform:translateY(""" + str(height) + """px)}}
+    .ascii-row{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;font-weight:500;letter-spacing:.4px}
+    .ascii-g{animation-name:asciiDrift;animation-timing-function:linear;animation-iteration-count:infinite}
+    @keyframes asciiDrift{from{transform:translateX(0)}to{transform:translateX(-22px)}}
     """
     return css
 
 
 def defs():
     return f"""
-    <radialGradient id="orbCyan" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#22D3EE" stop-opacity=".5"/>
-      <stop offset=".55" stop-color="#4D8DFF" stop-opacity=".14"/>
-      <stop offset="1" stop-color="#05060D" stop-opacity="0"/>
+    <radialGradient id="vignette" cx=".5" cy=".45" r=".75">
+      <stop offset=".55" stop-color="#05060D" stop-opacity="0"/>
+      <stop offset="1" stop-color="#05060D" stop-opacity=".85"/>
     </radialGradient>
-    <radialGradient id="orbViolet" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#8B5CF6" stop-opacity=".5"/>
-      <stop offset=".55" stop-color="#4D8DFF" stop-opacity=".12"/>
-      <stop offset="1" stop-color="#05060D" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="orbBlue" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#4D8DFF" stop-opacity=".42"/>
-      <stop offset=".55" stop-color="#8B5CF6" stop-opacity=".1"/>
-      <stop offset="1" stop-color="#05060D" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="orbPink" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#E879F9" stop-opacity=".3"/>
-      <stop offset=".6" stop-color="#8B5CF6" stop-opacity=".08"/>
-      <stop offset="1" stop-color="#05060D" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="scanGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/>
-      <stop offset=".35" stop-color="#22D3EE" stop-opacity=".7"/>
-      <stop offset=".65" stop-color="#E879F9" stop-opacity=".7"/>
-      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M48 0H0V48" fill="none" stroke="#7DA0FF" stroke-opacity=".075" stroke-width="1"/>
-    </pattern>
-    <clipPath id="screenClip"><rect width="464" height="860"/></clipPath>
-    <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#05060D"/>
-      <stop offset="1" stop-color="#05060D" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="fadeBottom" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#05060D" stop-opacity="0"/>
-      <stop offset="1" stop-color="#05060D"/>
-    </linearGradient>
     """
 
 
@@ -527,49 +494,19 @@ def load_music(path):
         return None
 
 
-def build_scroll_svg(user, stats_rows, languages, weeks, snake_path, fonts, still, duration=36, music=None):
-    """Phone-screen view that pans upward through every card, looping seamlessly."""
-    width, height = 464, 860
-    panels, content_height = compact_panels(user, stats_rows, languages, weeks, snake_path, still, music)
-    if still:
-        body = f'<g clip-path="url(#screenClip)">{panels}</g>'
-    else:
-        body = (
-            f'<g clip-path="url(#screenClip)">'
-            f'<g>'
-            f'<animateTransform attributeName="transform" type="translate" '
-            f'values="0 0; 0 -{content_height}" dur="{duration}s" repeatCount="indefinite"/>'
-            f'{panels}'
-            f'<g transform="translate(0 {content_height})">{panels}</g>'
-            f'</g></g>'
-            f'<rect width="{width}" height="56" fill="url(#fadeTop)"/>'
-            f'<rect y="{height - 56}" width="{width}" height="56" fill="url(#fadeBottom)"/>'
-        )
-    return (
-        f'<svg xmlns="{SVG}" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
-        f'role="img" aria-labelledby="title desc">'
-        f'<title id="title">Ankit (not_ankit) — GitHub profile dashboard</title>'
-        f'<desc id="desc">Animated dark neon dashboard scrolling upward through profile, contribution snake, '
-        f'top languages, GitHub activity and current focus.</desc>'
-        f"<defs>{defs()}</defs>"
-        f"<style>{base_styles(fonts, still, height)}</style>"
-        f"{background(width, height, still)}"
-        f"{body}</svg>\n"
-    )
-
-
 def build_svg(user, stats_rows, languages, weeks, snake_path, fonts, compact, still, music=None):
     if compact:
         panels, height = compact_panels(user, stats_rows, languages, weeks, snake_path, still, music)
         width = 464
     else:
-        width, height = 1200, 484
+        width, height = 880, 908
+        third = music_card(600, 684, 264, 208, music) if music else now_card(600, 684, 264, 208)
         panels = (
-            profile_card(32, 32, 412, user)
-            + snake_card(460, 32, 708, 184, snake_path, weeks, user, still)
-            + language_card(32, 232, 412, 220, languages)
-            + activity_card(460, 232, 340, 220, stats_rows)
-            + now_card(816, 232, 352, 220)
+            profile_card(16, 300, 420, user)
+            + snake_card(16, 500, 600, 168, snake_path, weeks, user, still)
+            + language_card(16, 684, 276, 208, languages)
+            + activity_card(308, 684, 276, 208, stats_rows)
+            + third
         )
     return (
         f'<svg xmlns="{SVG}" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
@@ -625,11 +562,6 @@ def main():
             content = build_svg(args.user, stats_rows, languages, weeks, args.snake, fonts, compact, still, music)
             save(args.output / f"{name}.svg", content)
             print(f"wrote {args.output / (name + '.svg')} ({len(content):,} bytes)")
-    for still in (False, True):
-        name = "dashboard-scroll" + ("-still" if still else "")
-        content = build_scroll_svg(args.user, stats_rows, languages, weeks, args.snake, fonts, still, music=music)
-        save(args.output / f"{name}.svg", content)
-        print(f"wrote {args.output / (name + '.svg')} ({len(content):,} bytes)")
 
 
 if __name__ == "__main__":
