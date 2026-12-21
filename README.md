@@ -2,29 +2,40 @@
   <img src="./assets/banner.svg" alt="Ankit — not_ankit. Civil Engineering student, developer and designer." width="100%" />
 </div>
 
+<br />
+
 <div align="center">
 
-[**Portfolio**](https://not.ankit404.workers.dev) &nbsp;·&nbsp; [**GitHub Pages site**](https://notankit404-dev.github.io/) &nbsp;·&nbsp; [**X / Twitter**](https://x.com/not_ankit) &nbsp;·&nbsp; [**Instagram**](https://instagram.com/not_ankit) &nbsp;·&nbsp; [**Telegram**](https://t.me/not_ankit404)
+[![Portfolio](https://img.shields.io/badge/not.ankit404.workers.dev-0B1020?style=for-the-badge&logo=googlechrome&logoColor=22D3EE)](https://not.ankit404.workers.dev)
+[![GitHub Pages](https://img.shields.io/badge/notankit404--dev.github.io-0B1020?style=for-the-badge&logo=githubpages&logoColor=22D3EE)](https://notankit404-dev.github.io/)
+[![X](https://img.shields.io/badge/@not__ankit-0B1020?style=for-the-badge&logo=x&logoColor=8B5CF6)](https://x.com/not_ankit)
+[![Instagram](https://img.shields.io/badge/@not__ankit-0B1020?style=for-the-badge&logo=instagram&logoColor=E879F9)](https://instagram.com/not_ankit)
+[![Telegram](https://img.shields.io/badge/@not__ankit404-0B1020?style=for-the-badge&logo=telegram&logoColor=4D8DFF)](https://t.me/not_ankit404)
 
 </div>
 
 ---
 
-## About
+## `// whoami`
 
-Civil Engineering student, developer & designer from India. I build frontends that feel good to use, tinker with Android, and take notes on everything I learn along the way.
+```ts
+const ankit = {
+  name: "Ankit",
+  handle: "not_ankit",
+  role: "Civil Engineering student · Developer · Designer",
+  location: "India · IST (UTC+5:30)",
+  studying: "Diploma in Civil Engineering — Lakhimpur Polytechnic",
+  focus: ["Frontend", "Android", "Design systems"],
+  currently: "building with React, Vite & Cloudflare Workers",
+  status: "open to internships & freelance",
+};
+```
 
-My work sits between engineering and design — clean architecture underneath, carefully chosen type, colour and motion on top. Whether it's a live portfolio, an installable tutor, a storefront or a generative wallpaper series, the goal is the same: **software that feels calm and considered.**
-
-- **Based in** — India · IST
-- **Studying** — Diploma in Civil Engineering, Lakhimpur Polytechnic
-- **Focus** — Frontend · Android · Design systems
-- **Currently** — building with React, Vite & Cloudflare Workers, learning Android in public
-- **Open to** — internships & freelance collaborations
+I build fast, futuristic interfaces that feel effortless to use — clean architecture underneath, deliberate type, colour and motion on top. Whether it's a live portfolio, an installable tutor, a storefront or a generative wallpaper series, the goal is the same: **software that feels intentional and alive.**
 
 ---
 
-## Selected work
+## `// selected work`
 
 | # | Project | What it is | Stack | Live |
 | :-: | --- | --- | --- | :-: |
@@ -38,49 +49,48 @@ My work sits between engineering and design — clean architecture underneath, c
 
 ---
 
-## Toolbox
+## `// stack`
 
 **Frontend**
 
-![React](https://img.shields.io/badge/React-15120E?style=flat-square&logo=react&logoColor=D9B46C)
-![Vite](https://img.shields.io/badge/Vite-15120E?style=flat-square&logo=vite&logoColor=D9B46C)
-![JavaScript](https://img.shields.io/badge/JavaScript-15120E?style=flat-square&logo=javascript&logoColor=D9B46C)
-![HTML5](https://img.shields.io/badge/HTML5-15120E?style=flat-square&logo=html5&logoColor=D9B46C)
-![CSS3](https://img.shields.io/badge/CSS-15120E?style=flat-square&logo=css3&logoColor=D9B46C)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-15120E?style=flat-square&logo=tailwindcss&logoColor=D9B46C)
+![React](https://img.shields.io/badge/React-0B1020?style=flat-square&logo=react&logoColor=22D3EE)
+![Vite](https://img.shields.io/badge/Vite-0B1020?style=flat-square&logo=vite&logoColor=22D3EE)
+![JavaScript](https://img.shields.io/badge/JavaScript-0B1020?style=flat-square&logo=javascript&logoColor=22D3EE)
+![HTML5](https://img.shields.io/badge/HTML5-0B1020?style=flat-square&logo=html5&logoColor=22D3EE)
+![CSS3](https://img.shields.io/badge/CSS-0B1020?style=flat-square&logo=css3&logoColor=22D3EE)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0B1020?style=flat-square&logo=tailwindcss&logoColor=22D3EE)
 
 **Mobile · PWA · Platform**
 
-![PWA](https://img.shields.io/badge/PWA-15120E?style=flat-square&logo=pwa&logoColor=D9B46C)
-![Android](https://img.shields.io/badge/Android-15120E?style=flat-square&logo=android&logoColor=D9B46C)
-![Kotlin](https://img.shields.io/badge/Kotlin-15120E?style=flat-square&logo=kotlin&logoColor=D9B46C)
-![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-15120E?style=flat-square&logo=cloudflareworkers&logoColor=D9B46C)
-![Python](https://img.shields.io/badge/Python-15120E?style=flat-square&logo=python&logoColor=D9B46C)
-![Git](https://img.shields.io/badge/Git-15120E?style=flat-square&logo=git&logoColor=D9B46C)
+![PWA](https://img.shields.io/badge/PWA-0B1020?style=flat-square&logo=pwa&logoColor=8B5CF6)
+![Android](https://img.shields.io/badge/Android-0B1020?style=flat-square&logo=android&logoColor=8B5CF6)
+![Kotlin](https://img.shields.io/badge/Kotlin-0B1020?style=flat-square&logo=kotlin&logoColor=8B5CF6)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-0B1020?style=flat-square&logo=cloudflareworkers&logoColor=8B5CF6)
+![Python](https://img.shields.io/badge/Python-0B1020?style=flat-square&logo=python&logoColor=8B5CF6)
+![Git](https://img.shields.io/badge/Git-0B1020?style=flat-square&logo=git&logoColor=8B5CF6)
 
 **Design**
 
-![UI/UX Pro Max](https://img.shields.io/badge/UI%2FUX_Pro_Max-15120E?style=flat-square&logoColor=D9B46C)
-![Design Systems](https://img.shields.io/badge/Design_Systems-15120E?style=flat-square&logoColor=D9B46C)
-![Typography](https://img.shields.io/badge/Typography-15120E?style=flat-square&logoColor=D9B46C)
-![Accessibility](https://img.shields.io/badge/Accessibility-15120E?style=flat-square&logoColor=D9B46C)
-
-The portfolio site and this profile use a **premium black + gold** design system — Cormorant Garamond for headings, Montserrat for body — generated with **UI/UX Pro Max**, the design-intelligence skill I installed into my workflow.
+![Design Systems](https://img.shields.io/badge/Design_Systems-0B1020?style=flat-square&logoColor=E879F9)
+![Typography](https://img.shields.io/badge/Typography-0B1020?style=flat-square&logoColor=E879F9)
+![Colour](https://img.shields.io/badge/Colour-0B1020?style=flat-square&logoColor=E879F9)
+![Motion](https://img.shields.io/badge/Motion-0B1020?style=flat-square&logoColor=E879F9)
+![Accessibility](https://img.shields.io/badge/Accessibility-0B1020?style=flat-square&logoColor=E879F9)
 
 ---
 
-## Connect
+## `// design principles`
+
+- **Fast by default** — static-first builds, lightweight assets and no unnecessary dependencies.
+- **Motion with meaning** — transitions explain what changed, and switch off for `prefers-reduced-motion`.
+- **Accessible contrast** — high-contrast text, visible focus rings, keyboard-friendly navigation and responsive layouts from 375px up.
+
+---
 
 <div align="center">
 
-[![Portfolio](https://img.shields.io/badge/not.ankit404.workers.dev-0B0A09?style=for-the-badge&logo=googlechrome&logoColor=D9B46C)](https://not.ankit404.workers.dev)
-[![GitHub Pages](https://img.shields.io/badge/notankit404--dev.github.io-0B0A09?style=for-the-badge&logo=githubpages&logoColor=D9B46C)](https://notankit404-dev.github.io/)
-[![X](https://img.shields.io/badge/@not__ankit-0B0A09?style=for-the-badge&logo=x&logoColor=D9B46C)](https://x.com/not_ankit)
-[![Instagram](https://img.shields.io/badge/@not__ankit-0B0A09?style=for-the-badge&logo=instagram&logoColor=D9B46C)](https://instagram.com/not_ankit)
-[![Telegram](https://img.shields.io/badge/@not__ankit404-0B0A09?style=for-the-badge&logo=telegram&logoColor=D9B46C)](https://t.me/not_ankit404)
-
-<br />
-
 *Have an idea worth building? Let's talk.*
+
+[**Portfolio**](https://not.ankit404.workers.dev) &nbsp;·&nbsp; [**GitHub Pages site**](https://notankit404-dev.github.io/) &nbsp;·&nbsp; [**X / Twitter**](https://x.com/not_ankit) &nbsp;·&nbsp; [**Instagram**](https://instagram.com/not_ankit) &nbsp;·&nbsp; [**Telegram**](https://t.me/not_ankit404)
 
 </div>

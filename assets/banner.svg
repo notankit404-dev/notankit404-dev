@@ -1,81 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="Ankit — not_ankit. Civil Engineering student, developer and designer.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="Ankit — not_ankit. Developer and designer. Build fast, ship futuristic.">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0B0A09"/>
-      <stop offset="0.55" stop-color="#100E0B"/>
-      <stop offset="1" stop-color="#17130D"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.86" cy="0.32" r="0.55">
-      <stop offset="0" stop-color="#C99B4E" stop-opacity="0.34"/>
-      <stop offset="0.5" stop-color="#9C6F2A" stop-opacity="0.12"/>
-      <stop offset="1" stop-color="#0B0A09" stop-opacity="0"/>
+    <radialGradient id="glowCyan" cx="0.1" cy="0.05" r="0.6">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.45"/>
+      <stop offset="0.55" stop-color="#22D3EE" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#05060D" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glow2" cx="0.08" cy="1" r="0.5">
-      <stop offset="0" stop-color="#D9B46C" stop-opacity="0.10"/>
-      <stop offset="1" stop-color="#0B0A09" stop-opacity="0"/>
+    <radialGradient id="glowViolet" cx="0.92" cy="0.55" r="0.55">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#8B5CF6" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#05060D" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F6E4BA"/>
-      <stop offset="0.5" stop-color="#D9B46C"/>
-      <stop offset="1" stop-color="#A9772B"/>
+    <radialGradient id="glowBlue" cx="0.5" cy="1.05" r="0.55">
+      <stop offset="0" stop-color="#4D8DFF" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#05060D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="neonText" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.36" stop-color="#4D8DFF"/>
+      <stop offset="0.7" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#E879F9"/>
     </linearGradient>
-    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#D9B46C" stop-opacity="0.9"/>
-      <stop offset="1" stop-color="#D9B46C" stop-opacity="0"/>
+    <linearGradient id="neonLine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.5" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#E879F9"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141B34"/>
+      <stop offset="1" stop-color="#080B18"/>
     </linearGradient>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M48 0H0V48" fill="none" stroke="#D9B46C" stroke-opacity="0.045" stroke-width="1"/>
+      <path d="M48 0H0V48" fill="none" stroke="#7DA0FF" stroke-opacity="0.085" stroke-width="1"/>
     </pattern>
   </defs>
 
   <!-- Backdrop -->
-  <rect width="1280" height="420" fill="url(#bg)"/>
+  <rect width="1280" height="420" fill="#05060D"/>
   <rect width="1280" height="420" fill="url(#grid)"/>
-  <rect width="1280" height="420" fill="url(#glow)"/>
-  <rect width="1280" height="420" fill="url(#glow2)"/>
+  <rect width="1280" height="420" fill="url(#glowCyan)"/>
+  <rect width="1280" height="420" fill="url(#glowViolet)"/>
+  <rect width="1280" height="420" fill="url(#glowBlue)"/>
 
-  <!-- Frame -->
-  <rect x="22" y="22" width="1236" height="376" rx="18" fill="none" stroke="#D9B46C" stroke-opacity="0.22" stroke-width="1"/>
-  <rect x="30" y="30" width="1220" height="360" rx="13" fill="none" stroke="#D9B46C" stroke-opacity="0.08" stroke-width="1"/>
+  <!-- Neon frame -->
+  <rect x="20" y="20" width="1240" height="380" rx="24" fill="none" stroke="url(#neonLine)" stroke-opacity="0.85" stroke-width="1.6"/>
+  <rect x="28" y="28" width="1224" height="364" rx="18" fill="none" stroke="#7DA0FF" stroke-opacity="0.16" stroke-width="1"/>
 
-  <!-- Corner ticks -->
-  <g stroke="#D9B46C" stroke-opacity="0.75" stroke-width="2">
-    <path d="M52 64V52h12" fill="none"/>
-    <path d="M1228 64V52h-12" fill="none"/>
-    <path d="M52 356v12h12" fill="none"/>
-    <path d="M1228 356v12h-12" fill="none"/>
+  <!-- Corner brackets -->
+  <g stroke="#22D3EE" stroke-width="2.4" fill="none" stroke-linecap="round">
+    <path d="M46 72V46h26"/>
+    <path d="M1234 72V46h-26"/>
+    <path d="M46 348v26h26"/>
+    <path d="M1234 348v26h-26"/>
+  </g>
+
+  <!-- Decorative circuit nodes -->
+  <g fill="#22D3EE" fill-opacity="0.7">
+    <circle cx="702" cy="96" r="3"/>
+    <circle cx="744" cy="132" r="2.2"/>
+    <circle cx="672" cy="146" r="2.2"/>
+  </g>
+  <g stroke="#8B5CF6" stroke-opacity="0.4" stroke-width="1.2" fill="none">
+    <path d="M702 96h28v22"/>
+    <path d="M744 132h26v-16"/>
   </g>
 
   <!-- Left copy -->
-  <g font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif">
-    <line x1="84" y1="82" x2="128" y2="82" stroke="#D9B46C" stroke-width="1.5"/>
-    <text x="142" y="87" font-size="14" font-weight="600" letter-spacing="5.5" fill="#D9B46C">PORTFOLIO · MMXXVI</text>
+  <text x="76" y="88" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="14" font-weight="600" letter-spacing="3.2" fill="#22D3EE">// CIVIL ENGINEERING STUDENT · DEVELOPER · DESIGNER</text>
+
+  <text x="70" y="234" font-family="'Space Grotesk', 'Trebuchet MS', Arial, sans-serif" font-size="176" font-weight="700" letter-spacing="-5" fill="url(#neonText)">ANKIT</text>
+
+  <rect x="76" y="256" width="132" height="5" rx="2.5" fill="url(#neonText)"/>
+
+  <text x="76" y="302" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="21" font-weight="600" letter-spacing="1" fill="#C7D2EA">not_ankit<tspan fill="#93A0C2" font-weight="400">  ·  build fast, ship futuristic.</tspan></text>
+
+  <circle cx="82" cy="331" r="5" fill="#34D399"/>
+  <circle cx="82" cy="331" r="10" fill="none" stroke="#34D399" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="102" y="336" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="13" font-weight="600" letter-spacing="2.2" fill="#34D399">AVAILABLE FOR INTERNSHIPS &amp; FREELANCE</text>
+
+  <g font-family="'JetBrains Mono', 'Courier New', monospace" font-size="12.5" font-weight="500" letter-spacing="1.4" fill="#93A0C2">
+    <text x="76" y="382">not.ankit404.workers.dev</text>
+    <text x="702" y="382" text-anchor="end">github.com/notankit404-dev</text>
   </g>
 
-  <text x="78" y="226" font-family="Cormorant Garamond, Georgia, 'Times New Roman', serif" font-style="italic" font-weight="500" font-size="176" letter-spacing="-2" fill="url(#gold)">Ankit</text>
+  <!-- Terminal HUD card -->
+  <g>
+    <rect x="884" y="96" width="320" height="228" rx="18" fill="url(#cardBg)" stroke="#7DA0FF" stroke-opacity="0.45" stroke-width="1.4"/>
+    <rect x="884" y="96" width="320" height="4" rx="2" fill="url(#neonText)"/>
+    <line x1="884" y1="136" x2="1204" y2="136" stroke="#7DA0FF" stroke-opacity="0.22" stroke-width="1"/>
+    <circle cx="906" cy="117" r="4.5" fill="#22D3EE"/>
+    <circle cx="922" cy="117" r="4.5" fill="#4D8DFF"/>
+    <circle cx="938" cy="117" r="4.5" fill="#E879F9"/>
+    <text x="1186" y="121" text-anchor="end" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10.5" letter-spacing="1.2" fill="#93A0C2">not_ankit.sys</text>
 
-  <line x1="84" y1="270" x2="640" y2="270" stroke="url(#rule)" stroke-width="1.2"/>
-
-  <text x="84" y="308" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="500" letter-spacing="5.2" fill="#E6DCCB">CIVIL ENGINEERING STUDENT · DEVELOPER · DESIGNER</text>
-
-  <text x="84" y="350" font-family="Cormorant Garamond, Georgia, 'Times New Roman', serif" font-style="italic" font-size="25" letter-spacing="0.5" fill="#D9B46C">build. learn. ship.</text>
-
-  <!-- Right medallion -->
-  <g transform="translate(1034 210)">
-    <circle r="118" fill="#D9B46C" fill-opacity="0.05"/>
-    <circle r="112" fill="none" stroke="#D9B46C" stroke-opacity="0.55" stroke-width="1.2"/>
-    <circle r="98" fill="none" stroke="#D9B46C" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="2 7"/>
-    <circle r="84" fill="#0B0A09" fill-opacity="0.65" stroke="#D9B46C" stroke-opacity="0.8" stroke-width="1.4"/>
-    <text x="0" y="28" text-anchor="middle" font-family="Cormorant Garamond, Georgia, 'Times New Roman', serif" font-style="italic" font-weight="500" font-size="92" fill="url(#gold)">A</text>
-    <circle cx="0" cy="-112" r="4" fill="#F6E4BA"/>
-    <circle cx="97" cy="56" r="2.6" fill="#D9B46C"/>
-    <circle cx="-97" cy="56" r="2.6" fill="#D9B46C" fill-opacity="0.7"/>
-  </g>
-  <text x="1034" y="366" text-anchor="middle" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" letter-spacing="4.6" fill="#A79D8E">NOT_ANKIT</text>
-
-  <!-- Footer meta -->
-  <g font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" letter-spacing="1.6" fill="#A79D8E">
-    <text x="84" y="382">not.ankit404.workers.dev</text>
-    <text x="1196" y="382" text-anchor="end">github.com/notankit404-dev</text>
+    <g font-family="'JetBrains Mono', 'Courier New', monospace">
+      <text x="906" y="166" font-size="13.5" fill="#22D3EE">&gt; whoami</text>
+      <text x="906" y="190" font-family="'Space Grotesk', 'Trebuchet MS', Arial, sans-serif" font-size="20" font-weight="700" fill="#EEF3FF">not_ankit</text>
+      <text x="906" y="220" font-size="13.5" fill="#22D3EE">&gt; stack --now</text>
+      <text x="906" y="242" font-size="13" fill="#C7D2EA">React · Vite · Workers</text>
+      <text x="906" y="272" font-size="13.5" fill="#22D3EE">&gt; status</text>
+    </g>
+    <circle cx="912" cy="293" r="5" fill="#34D399"/>
+    <text x="926" y="297" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="13" font-weight="600" letter-spacing="1.2" fill="#34D399">ONLINE · OPEN TO WORK</text>
   </g>
 </svg>
