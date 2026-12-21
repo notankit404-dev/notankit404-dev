@@ -456,19 +456,66 @@ def defs():
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
       <path d="M48 0H0V48" fill="none" stroke="#7DA0FF" stroke-opacity=".075" stroke-width="1"/>
     </pattern>
+    <clipPath id="screenClip"><rect width="464" height="860"/></clipPath>
+    <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05060D"/>
+      <stop offset="1" stop-color="#05060D" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeBottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05060D" stop-opacity="0"/>
+      <stop offset="1" stop-color="#05060D"/>
+    </linearGradient>
     """
+
+
+CONTENT_HEIGHT = 1092
+
+
+def compact_panels(user, stats_rows, languages, weeks, snake_path, still):
+    return (
+        profile_card(16, 16, 432, user)
+        + snake_card(16, 216, 432, 152, snake_path, weeks, user, still)
+        + language_card(16, 384, 432, 220, languages)
+        + activity_card(16, 620, 432, 220, stats_rows)
+        + now_card(16, 856, 432, 220)
+    )
+
+
+def build_scroll_svg(user, stats_rows, languages, weeks, snake_path, fonts, still, duration=36):
+    """Phone-screen view that pans upward through every card, looping seamlessly."""
+    width, height = 464, 860
+    panels = compact_panels(user, stats_rows, languages, weeks, snake_path, still)
+    if still:
+        body = f'<g clip-path="url(#screenClip)">{panels}</g>'
+    else:
+        body = (
+            f'<g clip-path="url(#screenClip)">'
+            f'<g>'
+            f'<animateTransform attributeName="transform" type="translate" '
+            f'values="0 0; 0 -{CONTENT_HEIGHT}" dur="{duration}s" repeatCount="indefinite"/>'
+            f'{panels}'
+            f'<g transform="translate(0 {CONTENT_HEIGHT})">{panels}</g>'
+            f'</g></g>'
+            f'<rect width="{width}" height="56" fill="url(#fadeTop)"/>'
+            f'<rect y="{height - 56}" width="{width}" height="56" fill="url(#fadeBottom)"/>'
+        )
+    return (
+        f'<svg xmlns="{SVG}" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+        f'role="img" aria-labelledby="title desc">'
+        f'<title id="title">Ankit (not_ankit) — GitHub profile dashboard</title>'
+        f'<desc id="desc">Animated dark neon dashboard scrolling upward through profile, contribution snake, '
+        f'top languages, GitHub activity and current focus.</desc>'
+        f"<defs>{defs()}</defs>"
+        f"<style>{base_styles(fonts, still, height)}</style>"
+        f"{background(width, height, still)}"
+        f"{body}</svg>\n"
+    )
 
 
 def build_svg(user, stats_rows, languages, weeks, snake_path, fonts, compact, still):
     if compact:
         width, height = 464, 1092
-        panels = (
-            profile_card(16, 16, 432, user)
-            + snake_card(16, 216, 432, 152, snake_path, weeks, user, still)
-            + language_card(16, 384, 432, 220, languages)
-            + activity_card(16, 620, 432, 220, stats_rows)
-            + now_card(16, 856, 432, 220)
-        )
+        panels = compact_panels(user, stats_rows, languages, weeks, snake_path, still)
     else:
         width, height = 1200, 484
         panels = (
@@ -530,6 +577,11 @@ def main():
             content = build_svg(args.user, stats_rows, languages, weeks, args.snake, fonts, compact, still)
             save(args.output / f"{name}.svg", content)
             print(f"wrote {args.output / (name + '.svg')} ({len(content):,} bytes)")
+    for still in (False, True):
+        name = "dashboard-scroll" + ("-still" if still else "")
+        content = build_scroll_svg(args.user, stats_rows, languages, weeks, args.snake, fonts, still)
+        save(args.output / f"{name}.svg", content)
+        print(f"wrote {args.output / (name + '.svg')} ({len(content):,} bytes)")
 
 
 if __name__ == "__main__":

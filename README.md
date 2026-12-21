@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/dashboard-compact-still.svg" />
-    <img src="./assets/dashboard-compact.svg" width="464" alt="Ankit's animated dark neon profile dashboard: profile card, contribution snake, top languages, GitHub activity and current focus." />
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/dashboard-scroll-still.svg" />
+    <img src="./assets/dashboard-scroll.svg" width="464" alt="Ankit's animated dark neon profile dashboard scrolling upward through profile card, contribution snake, top languages, GitHub activity and current focus." />
   </picture>
 </div>
 
