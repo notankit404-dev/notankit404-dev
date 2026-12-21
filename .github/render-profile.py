@@ -332,7 +332,7 @@ def now_card(x, y, w, h):
         ("Building", "not_ankit · wallwiddy"),
         ("Learning", "Graphic design"),
         ("Coding", "Android · Kotlin"),
-        ("Elsewhere", "GitHub · notankit404-dev"),
+        ("Elsewhere", "GitHub · not_ankit"),
     )
     for index, (key, value) in enumerate(rows):
         line = 76 + index * 29
@@ -397,6 +397,50 @@ def background(w, h, still):
         f'<rect width="{w}" height="{h}" fill="#05060D"/>'
         + "".join(groups)
         + f'<rect width="{w}" height="{h}" fill="url(#vignette)"/>'
+    )
+
+
+def build_banner(fonts, still):
+    """Wide drifting ASCII banner with slow rising petals, like a quiet header."""
+    width, height = 1280, 280
+    petals_svg = []
+    glyphs = ("\u2733", "\u274b", "\u2736", "\u2726", "\u2217")
+    seed = 73131
+    for index in range(16):
+        seed = (seed * 1664525 + 1013904223) % (2 ** 32); rx = seed / 2 ** 32
+        seed = (seed * 1664525 + 1013904223) % (2 ** 32); ry = seed / 2 ** 32
+        seed = (seed * 1664525 + 1013904223) % (2 ** 32); rr = seed / 2 ** 32
+        x = round(rx * width, 1)
+        y = round(ry * height, 1)
+        size = round(9 + rr * 10, 1)
+        glyph = glyphs[index % len(glyphs)]
+        color = "#8FB8FF" if index % 3 else "#D6E6FF"
+        if still:
+            petals_svg.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" opacity=".45">{glyph}</text>')
+            continue
+        duration = round(14 + rr * 12, 1)
+        delay = -round(ry * duration, 1)
+        dx = round((rr - 0.5) * 60, 1)
+        petals_svg.append(
+            f'<g><animateTransform attributeName="transform" type="translate" '
+            f'values="0 0; {dx} -320" dur="{duration}s" begin="{delay}s" repeatCount="indefinite"/>'
+            f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}">{glyph}'
+            f'<animate attributeName="opacity" values="0;.75;.75;0" keyTimes="0;.15;.85;1" '
+            f'dur="{duration}s" begin="{delay}s" repeatCount="indefinite"/></text></g>'
+        )
+    return (
+        f'<svg xmlns="{SVG}" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+        f'role="img" aria-labelledby="title desc">'
+        f'<title id="title">Ankit \u2014 drifting ASCII banner</title>'
+        f'<desc id="desc">Slow blue ASCII texture with faint petals drifting upward.</desc>'
+        f'<style>{fonts}'
+        f".ascii-row{{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:10px;font-weight:500;letter-spacing:.4px}}"
+        f'.ascii-g{{animation-name:asciiDrift;animation-timing-function:linear;animation-iteration-count:infinite}}'
+        f'@keyframes asciiDrift{{from{{transform:translateX(0)}}to{{transform:translateX(-22px)}}}}'
+        f'</style>'
+        f'{background(width, height, still)}'
+        f'<g>{"".join(petals_svg)}</g>'
+        f'</svg>\n'
     )
 
 
@@ -552,6 +596,11 @@ def main():
     fonts = font_css(args.fonts)
     music = load_music(args.music)
     args.output.mkdir(parents=True, exist_ok=True)
+    for still in (False, True):
+        name = "banner" + ("-still" if still else "")
+        content = build_banner(fonts, still)
+        save(args.output / f"{name}.svg", content)
+        print(f"wrote {args.output / (name + '.svg')} ({len(content):,} bytes)")
     for compact in (False, True):
         for still in (False, True):
             name = "dashboard"
