@@ -329,8 +329,8 @@ def now_card(x, y, w, h):
     inner = heading(TERMINAL, "Currently")
     rows = (
         ("Building", "not_ankit · wallwiddy"),
-        ("Creating", "mural. wallpapers"),
-        ("Learning", "Android · Kotlin"),
+        ("Learning", "Graphic design"),
+        ("Coding", "Android · Kotlin"),
         ("Elsewhere", "GitHub · notankit404-dev"),
     )
     for index, (key, value) in enumerate(rows):

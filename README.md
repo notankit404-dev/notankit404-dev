@@ -43,9 +43,6 @@ I build fast, futuristic interfaces that feel effortless to use — clean archit
 | :-: | --- | --- | --- | :-: |
 | 01 | **not_ankit** — personal portfolio | Paper-textured, bento-grid portfolio with dark mode, multilingual preloader, lens-zoom hero, works carousel, blog, build logs, GitHub activity graph and an admin studio backed by Cloudflare KV. Clients and friends editions. | React · Vite · Workers · KV | [Live](https://not.ankit404.workers.dev) · [Friends](https://archive.ankit404.workers.dev) |
 | 02 | **wallwiddy** — wallpaper catalogue | Fast single-page wallpaper catalogue: 1,852 wallpapers, masonry & grid layouts, category filters, Popular / Randomize sorting, infinite scroll, platform switch and an admin studio. | React · Vite · Workers | [Live](https://wallwiddy.ankit404.workers.dev) |
-| 03 | **AutoPilot** — automation app concept | Mobile-first web build of an Android browser-automation app: multi-tab workflows, scroll & reload loops, popup agent, schedules, session identity and a VPN / proxy protection tab. | React 19 · Vite · Tailwind · PWA | — |
-| 04 | **mural.** — procedural wallpapers | Eight generative designs rendered with hand-written Pillow generators into 26 final PNGs — mobile 1440×3200, desktop 3840×2160, tablets and ultrawide 3440×1440 — with a filterable gallery, lightbox, palette copy and deep links. | Python · Pillow · HTML / CSS / JS | — |
-| 05 | **Ankit Films** — cinematic portfolio | One-page cinematic portfolio for a filmmaker, videographer, photographer & editor — moody pacing, editorial type and a direct line to Instagram. | Vite · CSS motion | [Instagram](https://www.instagram.com/_ankit_arc/) |
 
 ---
 
