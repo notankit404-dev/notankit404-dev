@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="Ankit — not_ankit. Civil Engineering student, developer and designer.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0A09"/>
+      <stop offset="0.55" stop-color="#100E0B"/>
+      <stop offset="1" stop-color="#17130D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.86" cy="0.32" r="0.55">
+      <stop offset="0" stop-color="#C99B4E" stop-opacity="0.34"/>
+      <stop offset="0.5" stop-color="#9C6F2A" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0B0A09" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.08" cy="1" r="0.5">
+      <stop offset="0" stop-color="#D9B46C" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#0B0A09" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6E4BA"/>
+      <stop offset="0.5" stop-color="#D9B46C"/>
+      <stop offset="1" stop-color="#A9772B"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D9B46C" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#D9B46C" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#D9B46C" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="1280" height="420" fill="url(#bg)"/>
+  <rect width="1280" height="420" fill="url(#grid)"/>
+  <rect width="1280" height="420" fill="url(#glow)"/>
+  <rect width="1280" height="420" fill="url(#glow2)"/>
+
+  <!-- Frame -->
+  <rect x="22" y="22" width="1236" height="376" rx="18" fill="none" stroke="#D9B46C" stroke-opacity="0.22" stroke-width="1"/>
+  <rect x="30" y="30" width="1220" height="360" rx="13" fill="none" stroke="#D9B46C" stroke-opacity="0.08" stroke-width="1"/>
+
+  <!-- Corner ticks -->
+  <g stroke="#D9B46C" stroke-opacity="0.75" stroke-width="2">
+    <path d="M52 64V52h12" fill="none"/>
+    <path d="M1228 64V52h-12" fill="none"/>
+    <path d="M52 356v12h12" fill="none"/>
+    <path d="M1228 356v12h-12" fill="none"/>
+  </g>
+
+  <!-- Left copy -->
+  <g font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif">
+    <line x1="84" y1="82" x2="128" y2="82" stroke="#D9B46C" stroke-width="1.5"/>
+    <text x="142" y="87" font-size="14" font-weight="600" letter-spacing="5.5" fill="#D9B46C">PORTFOLIO · MMXXVI</text>
+  </g>
+
+  <text x="78" y="226" font-family="Cormorant Garamond, Georgia, 'Times New Roman', serif" font-style="italic" font-weight="500" font-size="176" letter-spacing="-2" fill="url(#gold)">Ankit</text>
+
+  <line x1="84" y1="270" x2="640" y2="270" stroke="url(#rule)" stroke-width="1.2"/>
+
+  <text x="84" y="308" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="500" letter-spacing="5.2" fill="#E6DCCB">CIVIL ENGINEERING STUDENT · DEVELOPER · DESIGNER</text>
+
+  <text x="84" y="350" font-family="Cormorant Garamond, Georgia, 'Times New Roman', serif" font-style="italic" font-size="25" letter-spacing="0.5" fill="#D9B46C">build. learn. ship.</text>
+
+  <!-- Right medallion -->
+  <g transform="translate(1034 210)">
+    <circle r="118" fill="#D9B46C" fill-opacity="0.05"/>
+    <circle r="112" fill="none" stroke="#D9B46C" stroke-opacity="0.55" stroke-width="1.2"/>
+    <circle r="98" fill="none" stroke="#D9B46C" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="2 7"/>
+    <circle r="84" fill="#0B0A09" fill-opacity="0.65" stroke="#D9B46C" stroke-opacity="0.8" stroke-width="1.4"/>
+    <text x="0" y="28" text-anchor="middle" font-family="Cormorant Garamond, Georgia, 'Times New Roman', serif" font-style="italic" font-weight="500" font-size="92" fill="url(#gold)">A</text>
+    <circle cx="0" cy="-112" r="4" fill="#F6E4BA"/>
+    <circle cx="97" cy="56" r="2.6" fill="#D9B46C"/>
+    <circle cx="-97" cy="56" r="2.6" fill="#D9B46C" fill-opacity="0.7"/>
+  </g>
+  <text x="1034" y="366" text-anchor="middle" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" letter-spacing="4.6" fill="#A79D8E">NOT_ANKIT</text>
+
+  <!-- Footer meta -->
+  <g font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" letter-spacing="1.6" fill="#A79D8E">
+    <text x="84" y="382">not.ankit404.workers.dev</text>
+    <text x="1196" y="382" text-anchor="end">github.com/notankit404-dev</text>
+  </g>
+</svg>
