@@ -57,8 +57,10 @@ PR = "M6 3v12m0 6a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM
 BOOK = "M4 19V5q0-2 2-2h14v14H6a2 2 0 0 0 0 4h14M8 7h7M8 11h4"
 FOLDER = "M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"
 SPARK = "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"
+STAR = "M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9 2.9-6Z"
+ISSUE = "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM12 7v6m0 3.4v.6"
 
-STAT_ICONS = (COMMIT, ACTIVITY, PR, BOOK, FOLDER)
+STAT_ICONS = (STAR, COMMIT, PR, ISSUE, FOLDER)
 
 QUERY = """query($login: String!) {
   user(login: $login) {
@@ -66,7 +68,10 @@ QUERY = """query($login: String!) {
     name
     followers { totalCount }
     following { totalCount }
-    repositories(privacy: PUBLIC) { totalCount }
+    repositories(privacy: PUBLIC, ownerAffiliations: OWNER, first: 100) {
+      totalCount
+      nodes { stargazerCount }
+    }
     contributionsCollection {
       totalCommitContributions
       totalPullRequestContributions
@@ -326,7 +331,7 @@ def now_card(x, y, w, h):
         ("Building", "not_ankit · wallwiddy"),
         ("Creating", "mural. wallpapers"),
         ("Learning", "Android · Kotlin"),
-        ("Open to", "internships · freelance"),
+        ("Elsewhere", "GitHub · notankit404-dev"),
     )
     for index, (key, value) in enumerate(rows):
         line = 76 + index * 29
@@ -335,7 +340,7 @@ def now_card(x, y, w, h):
     inner += f'<path d="M24 {h - 34}H{w - 24}" stroke="#7DA0FF" stroke-opacity=".18" stroke-width="1"/>'
     inner += f'<circle cx="30" cy="{h - 17}" r="4.5" fill="{GREEN}"/>'
     inner += f'<circle cx="30" cy="{h - 17}" r="8.5" fill="none" stroke="{GREEN}" stroke-opacity=".35" stroke-width="2"/>'
-    inner += text(48, h - 13, "AVAILABLE FOR INTERNSHIPS & FREELANCE", "statlabel mono")
+    inner += text(48, h - 13, "BUILDING IN PUBLIC", "statlabel mono")
     return card(x, y, w, h, inner)
 
 
@@ -505,12 +510,13 @@ def main():
     languages = language_rows(args.user, token)
     contributions = profile["contributionsCollection"]
     weeks = contributions["contributionCalendar"]["weeks"]
+    stars = sum(int(node.get("stargazerCount") or 0) for node in profile["repositories"].get("nodes") or [])
     stats_rows = (
+        ("Stars", stars),
         ("Commits (1y)", contributions["totalCommitContributions"]),
-        ("Contributions (1y)", contributions["contributionCalendar"]["totalContributions"]),
         ("Pull requests (1y)", contributions["totalPullRequestContributions"]),
+        ("Issues (1y)", contributions["totalIssueContributions"]),
         ("Repos contributed (1y)", contributions["totalRepositoryContributions"]),
-        ("Public repos", profile["repositories"]["totalCount"]),
     )
     fonts = font_css(args.fonts)
     args.output.mkdir(parents=True, exist_ok=True)

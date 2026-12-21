@@ -1,9 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="./assets/dashboard-compact-still.svg" />
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/dashboard-still.svg" />
-    <source media="(max-width: 700px)" srcset="./assets/dashboard-compact.svg" />
-    <img src="./assets/dashboard.svg" width="1200" alt="Ankit's animated dark neon profile dashboard: profile card, contribution snake, top languages, GitHub activity and current focus." />
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/dashboard-compact-still.svg" />
+    <img src="./assets/dashboard-compact.svg" width="464" alt="Ankit's animated dark neon profile dashboard: profile card, contribution snake, top languages, GitHub activity and current focus." />
   </picture>
 </div>
 
