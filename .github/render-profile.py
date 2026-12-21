@@ -189,7 +189,7 @@ def profile_card(x, y, w, user):
         + text(w - 24, 40, f"@{user}", "handle mono", "end")
         + text(24, 66, "Developer & designer", "sub")
         + icon(w - 116, 52, PIN, 15)
-        + text(w - 24, 66, "India · IST", "label", "end")
+        + text(w - 24, 66, "Assam, India", "label", "end")
         + f'<path d="M24 84H{w - 24}" stroke="#7DA0FF" stroke-opacity=".18" stroke-width="1"/>'
     )
     for index, (path, key, value) in enumerate(rows):

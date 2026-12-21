@@ -14,7 +14,7 @@
 [![Portfolio](https://img.shields.io/badge/not.ankit404.workers.dev-0B1020?style=for-the-badge&logo=googlechrome&logoColor=22D3EE)](https://not.ankit404.workers.dev)
 [![GitHub Pages](https://img.shields.io/badge/notankit404--dev.github.io-0B1020?style=for-the-badge&logo=githubpages&logoColor=22D3EE)](https://notankit404-dev.github.io/)
 [![X](https://img.shields.io/badge/@not__ankit-0B1020?style=for-the-badge&logo=x&logoColor=8B5CF6)](https://x.com/not_ankit)
-[![Instagram](https://img.shields.io/badge/@not__ankit-0B1020?style=for-the-badge&logo=instagram&logoColor=E879F9)](https://instagram.com/not_ankit)
+[![Instagram](https://img.shields.io/badge/@_ankit_archive-0B1020?style=for-the-badge&logo=instagram&logoColor=E879F9)](https://instagram.com/_ankit_archive)
 [![Telegram](https://img.shields.io/badge/@not__ankit404-0B1020?style=for-the-badge&logo=telegram&logoColor=4D8DFF)](https://t.me/not_ankit404)
 
 </div>
@@ -27,9 +27,8 @@
 const ankit = {
   name: "Ankit",
   handle: "not_ankit",
-  role: "Civil Engineering student · Developer · Designer",
-  location: "India · IST (UTC+5:30)",
-  studying: "Diploma in Civil Engineering — Lakhimpur Polytechnic",
+  role: "Developer · Designer",
+  location: "Assam, India",
   focus: ["Frontend", "Android", "Design systems"],
   currently: "building with React, Vite & Cloudflare Workers",
   status: "open to internships & freelance",
@@ -94,6 +93,6 @@ I build fast, futuristic interfaces that feel effortless to use — clean archit
 
 *Have an idea worth building? Let's talk.*
 
-[**Portfolio**](https://not.ankit404.workers.dev) &nbsp;·&nbsp; [**GitHub Pages site**](https://notankit404-dev.github.io/) &nbsp;·&nbsp; [**X / Twitter**](https://x.com/not_ankit) &nbsp;·&nbsp; [**Instagram**](https://instagram.com/not_ankit) &nbsp;·&nbsp; [**Telegram**](https://t.me/not_ankit404)
+[**Portfolio**](https://not.ankit404.workers.dev) &nbsp;·&nbsp; [**GitHub Pages site**](https://notankit404-dev.github.io/) &nbsp;·&nbsp; [**X / Twitter**](https://x.com/not_ankit) &nbsp;·&nbsp; [**Instagram**](https://instagram.com/_ankit_archive) &nbsp;·&nbsp; [**Telegram**](https://t.me/not_ankit404)
 
 </div>
