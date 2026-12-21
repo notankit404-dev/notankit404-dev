@@ -59,6 +59,7 @@ FOLDER = "M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2
 SPARK = "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"
 STAR = "M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9 2.9-6Z"
 ISSUE = "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM12 7v6m0 3.4v.6"
+HEADPHONES = "M4 18v-5a8 8 0 0 1 16 0v5M4 14h3v6H5a1 1 0 0 1-1-1v-5ZM20 14h-3v6h2a1 1 0 0 0 1-1v-5Z"
 
 STAT_ICONS = (STAR, COMMIT, PR, ISSUE, FOLDER)
 
@@ -468,23 +469,68 @@ def defs():
     """
 
 
-CONTENT_HEIGHT = 1092
+def music_card(x, y, w, h, music):
+    title = music.get("title", "Unknown track")
+    artist = music.get("artist", "")
+    prev = music.get("previous", "")
+    inner = heading(HEADPHONES, "Last played")
+    inner += text(24, 100, title, "name", extra=' font-size="21"')
+    inner += text(24, 126, artist, "sub")
+    art = music.get("art")
+    if art and Path(art).exists():
+        import base64
+        encoded = base64.b64encode(Path(art).read_bytes()).decode("ascii")
+        mime = "image/png" if str(art).lower().endswith(".png") else "image/jpeg"
+        inner += (
+            f'<circle cx="{w - 62}" cy="96" r="42" fill="#0A1024" stroke="#8FB4FF" stroke-opacity=".3"/>'
+            f'<clipPath id="art-{x}-{y}"><circle cx="{w - 62}" cy="96" r="38"/></clipPath>'
+            f'<image href="data:{mime};base64,{encoded}" x="{w - 100}" y="58" width="76" height="76" '
+            f'clip-path="url(#art-{x}-{y})" preserveAspectRatio="xMidYMid slice"/>'
+        )
+    else:
+        inner += (
+            f'<circle cx="{w - 62}" cy="96" r="42" fill="#0A1024" stroke="#8FB4FF" stroke-opacity=".3"/>'
+            + icon(w - 76, 82, HEADPHONES, 28)
+        )
+    inner += f'<path d="M24 {h - 44}H{w - 24}" stroke="#7DA0FF" stroke-opacity=".18" stroke-width="1"/>'
+    inner += text(24, h - 22, "Previous", "label")
+    inner += text(106, h - 22, prev, "value")
+    return card(x, y, w, h, inner)
 
 
-def compact_panels(user, stats_rows, languages, weeks, snake_path, still):
-    return (
-        profile_card(16, 16, 432, user)
-        + snake_card(16, 216, 432, 152, snake_path, weeks, user, still)
-        + language_card(16, 384, 432, 220, languages)
-        + activity_card(16, 620, 432, 220, stats_rows)
-        + now_card(16, 856, 432, 220)
-    )
+def compact_panels(user, stats_rows, languages, weeks, snake_path, still, music=None):
+    """Stack the cards vertically; returns (svg, content height incl. trailing gap)."""
+    cards = [
+        (184, lambda x, y: profile_card(x, y, 432, user)),
+        (152, lambda x, y: snake_card(x, y, 432, 152, snake_path, weeks, user, still)),
+        (220, lambda x, y: language_card(x, y, 432, 220, languages)),
+        (220, lambda x, y: activity_card(x, y, 432, 220, stats_rows)),
+    ]
+    if music:
+        cards.append((200, lambda x, y: music_card(x, y, 432, 200, music)))
+    cards.append((220, lambda x, y: now_card(x, y, 432, 220)))
+    parts = []
+    y = 16
+    for height, build in cards:
+        parts.append(build(16, y))
+        y += height + 16
+    return "".join(parts), y
 
 
-def build_scroll_svg(user, stats_rows, languages, weeks, snake_path, fonts, still, duration=36):
+def load_music(path):
+    path = Path(path)
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text())
+    except Exception:
+        return None
+
+
+def build_scroll_svg(user, stats_rows, languages, weeks, snake_path, fonts, still, duration=36, music=None):
     """Phone-screen view that pans upward through every card, looping seamlessly."""
     width, height = 464, 860
-    panels = compact_panels(user, stats_rows, languages, weeks, snake_path, still)
+    panels, content_height = compact_panels(user, stats_rows, languages, weeks, snake_path, still, music)
     if still:
         body = f'<g clip-path="url(#screenClip)">{panels}</g>'
     else:
@@ -492,9 +538,9 @@ def build_scroll_svg(user, stats_rows, languages, weeks, snake_path, fonts, stil
             f'<g clip-path="url(#screenClip)">'
             f'<g>'
             f'<animateTransform attributeName="transform" type="translate" '
-            f'values="0 0; 0 -{CONTENT_HEIGHT}" dur="{duration}s" repeatCount="indefinite"/>'
+            f'values="0 0; 0 -{content_height}" dur="{duration}s" repeatCount="indefinite"/>'
             f'{panels}'
-            f'<g transform="translate(0 {CONTENT_HEIGHT})">{panels}</g>'
+            f'<g transform="translate(0 {content_height})">{panels}</g>'
             f'</g></g>'
             f'<rect width="{width}" height="56" fill="url(#fadeTop)"/>'
             f'<rect y="{height - 56}" width="{width}" height="56" fill="url(#fadeBottom)"/>'
@@ -512,10 +558,10 @@ def build_scroll_svg(user, stats_rows, languages, weeks, snake_path, fonts, stil
     )
 
 
-def build_svg(user, stats_rows, languages, weeks, snake_path, fonts, compact, still):
+def build_svg(user, stats_rows, languages, weeks, snake_path, fonts, compact, still, music=None):
     if compact:
-        width, height = 464, 1092
-        panels = compact_panels(user, stats_rows, languages, weeks, snake_path, still)
+        panels, height = compact_panels(user, stats_rows, languages, weeks, snake_path, still, music)
+        width = 464
     else:
         width, height = 1200, 484
         panels = (
@@ -550,6 +596,7 @@ def main():
     parser.add_argument("--snake", type=Path, default=None)
     parser.add_argument("--output", type=Path, default=Path("assets"))
     parser.add_argument("--fonts", type=Path, default=Path("assets/fonts"))
+    parser.add_argument("--music", type=Path, default=Path("assets/last-played.json"))
     args = parser.parse_args()
 
     token = gh_token()
@@ -566,6 +613,7 @@ def main():
         ("Repos contributed (1y)", contributions["totalRepositoryContributions"]),
     )
     fonts = font_css(args.fonts)
+    music = load_music(args.music)
     args.output.mkdir(parents=True, exist_ok=True)
     for compact in (False, True):
         for still in (False, True):
@@ -574,12 +622,12 @@ def main():
                 name += "-compact"
             if still:
                 name += "-still"
-            content = build_svg(args.user, stats_rows, languages, weeks, args.snake, fonts, compact, still)
+            content = build_svg(args.user, stats_rows, languages, weeks, args.snake, fonts, compact, still, music)
             save(args.output / f"{name}.svg", content)
             print(f"wrote {args.output / (name + '.svg')} ({len(content):,} bytes)")
     for still in (False, True):
         name = "dashboard-scroll" + ("-still" if still else "")
-        content = build_scroll_svg(args.user, stats_rows, languages, weeks, args.snake, fonts, still)
+        content = build_scroll_svg(args.user, stats_rows, languages, weeks, args.snake, fonts, still, music=music)
         save(args.output / f"{name}.svg", content)
         print(f"wrote {args.output / (name + '.svg')} ({len(content):,} bytes)")
 
