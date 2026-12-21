@@ -31,7 +31,7 @@ const ankit = {
   location: "Assam, India",
   focus: ["Frontend", "Android", "Design systems"],
   currently: "building with React, Vite & Cloudflare Workers",
-  status: "open to internships & freelance",
+  status: "available for interesting projects",
 };
 ```
 
