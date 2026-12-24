@@ -329,7 +329,7 @@ def activity_card(x, y, w, h, rows):
 def now_card(x, y, w, h):
     inner = heading(TERMINAL, "Currently")
     rows = (
-        ("Building", "not_ankit · wallwiddy"),
+        ("Building", "not_ankit"),
         ("Learning", "Graphic design"),
         ("Coding", "Android · Kotlin"),
         ("Elsewhere", "GitHub · not_ankit"),
