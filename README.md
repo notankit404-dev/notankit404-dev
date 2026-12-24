@@ -9,6 +9,8 @@
   <p>
     <a href="https://not.ankit404.workers.dev"><b>Portfolio</b></a> ·
     <a href="https://archive.ankit404.workers.dev">Archive</a> ·
+    <a href="https://not.ankit404.workers.dev"><b>Portfolio</b></a> ·
+    <a href="https://archive.ankit404.workers.dev">Archive</a> ·
     <a href="https://notankit404-dev.github.io/">GitHub Pages</a> ·
     <a href="https://github.com/notankit404-dev">GitHub</a>
   </p>
